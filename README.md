@@ -9,6 +9,7 @@ Saját gépen futtatható sakkelemző rendszer: **Stockfish** számol, a **Cloud
 Szükséges: Node.js 22 vagy újabb.
 
 ```bash
+git clone https://github.com/DevTop-dev/NEXUS.git && cd NEXUS
 npm install            # a Stockfish csomag nagy (kb. 200 MB kicsomagolva)
 npm run setup          # .env létrehozása véletlen kulcsokkal, kiírja a belépési kulcsot
 npm run check:engine   # ellenőrzi, hogy a Stockfish tényleg megoldja egy mattfeladványt
@@ -22,10 +23,12 @@ Userscript: a webalkalmazás **Connection** oldalán telepíthető és párosít
 
 ## Webfelület Vercelen
 
+Cím: **https://nexus-weld-ten-90.vercel.app** (a `main` ágra küldött változásokat a Vercel automatikusan telepíti).
+
 A `vercel.json` a **kezelőfelületet** teszi közzé statikus oldalként. A szerver, a Stockfish, az adatok és a Cloudflare-kulcs a saját gépeden (vagy szervereden) maradnak; Vercelre semmilyen titok nem kerül.
 
 1. A saját gépeden futtasd a fenti lépéseket (`npm start`).
-2. A `.env` fájlba írd be a Vercel-oldal címét, majd indítsd újra a szervert: `ALLOWED_ORIGINS=https://<a-te-oldalad>.vercel.app`
+2. Az `npm run setup` által készített `.env` ezt a címet már engedélyezi. Régebbi `.env` esetén (vagy saját telepítésnél a saját címeddel) írd be, majd indítsd újra a szervert: `ALLOWED_ORIGINS=https://nexus-weld-ten-90.vercel.app`
 3. Nyisd meg az oldalt, add meg a szerver címét (`http://127.0.0.1:8787`) és a hozzáférési kulcsot.
 4. Ha a böngésző a helyi hálózati hozzáférésről kérdez, engedélyezd.
 
