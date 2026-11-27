@@ -1,0 +1,40 @@
+{
+  "name": "nexus-chess-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted chess analysis platform: Stockfish engine, Cloudflare Workers AI explanations, web dashboard and Chess.com analysis-board userscript.",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "setup": "node configuration/setup.mjs",
+    "build": "node configuration/build.mjs",
+    "start": "node --import tsx backend/src/main.ts",
+    "dev": "node configuration/build.mjs && node --watch --import tsx backend/src/main.ts",
+    "check:engine": "node --import tsx configuration/check-engine.ts",
+    "check:ai": "node --import tsx configuration/check-ai.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test \"tests/unit/*.test.ts\" \"tests/integration/*.test.ts\"",
+    "test:e2e": "node configuration/build.mjs && node --import tsx --test --test-concurrency=1 \"tests/e2e/*.test.ts\""
+  },
+  "dependencies": {
+    "pg": "^8.13.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "stockfish": "^19.0.0",
+    "tsx": "^4.19.0",
+    "ws": "^8.18.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/ws": "^8.5.0",
+    "esbuild": "^0.28.0",
+    "playwright": "^1.50.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^6.0.0"
+  }
+}

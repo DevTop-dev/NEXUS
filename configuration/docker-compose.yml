@@ -1,0 +1,16 @@
+# Optional local PostgreSQL:  docker compose -f configuration/docker-compose.yml up -d
+# Then set in .env:           DATABASE_URL=postgresql://nexus:<password>@127.0.0.1:5432/nexus
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nexus
+      POSTGRES_DB: nexus
+      POSTGRES_PASSWORD: ${NEXUS_DB_PASSWORD:?Set NEXUS_DB_PASSWORD before starting}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - nexus-data:/var/lib/postgresql/data
+volumes:
+  nexus-data:

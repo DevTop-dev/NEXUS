@@ -1,0 +1,19 @@
+// ==UserScript==
+// @name         NEXUS CHESS AI
+// @namespace    nexus-chess-ai
+// @version      1.0.0
+// @description  Prémium elemzőpanel a Chess.com ELEMZŐTÁBLÁJÁHOZ. Folyamatban lévő játszma alatt zárol, lépést soha nem hajt végre.
+// @match        https://www.chess.com/*
+// @run-at       document-idle
+// @noframes
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_deleteValue
+// @grant        GM_listValues
+// @grant        GM_xmlhttpRequest
+// @grant        GM_openInTab
+// @grant        GM_registerMenuCommand
+// @connect      localhost
+// @connect      127.0.0.1
+// @connect      *
+// ==/UserScript==
